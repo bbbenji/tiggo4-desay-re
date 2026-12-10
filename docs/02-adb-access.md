@@ -23,6 +23,29 @@ Engineering‑menu passwords for these units are also produced by public calcula
 (drive‑smart.app/calculators, jcartools CheryCoding); the `adbauth.key` *generator* is token‑gated
 through jcartools. The password mechanism is fully documented in [07](07-engineering-mode.md).
 
+## `superdoor.key` — the dealer super-backdoor (sibling variant)
+
+Alongside `adbauth.key`, the engineering mode on a sibling DeSay SV variant
+also accepts a second USB key file, **`superdoor.key`** (USB root,
+`usb0`/`usb1`). Findings from that variant:
+
+- It is an RSA‑2048 signature (`NONEwithRSA`, no hash) over
+  `serial + "9" + date` — compare `adbauth.key`, which signs `serial + date`.
+  Verification uses the public key shipped in `SVEngMode`
+  (`engmode/util/p.java`, `manager/i.java`, action `eu_superdoor`).
+- The matching **private key is held only by DeSay SV**; key files are
+  produced through dealer accounts. Nobody outside DeSay SV can mint a valid
+  `superdoor.key`, and forging one is not feasible (RSA‑2048).
+- Activation is from the hidden engineering menu: the **USB Auth** screen,
+  using the **USB TEST** button with the USB stick inserted.
+- On success it sets `debug.sv.superdoor.enable=1` — the "super backdoor"
+  flag. On that variant this is reported to open full root-level access,
+  beyond the shell-level ADB that `adbauth.key` gives.
+
+This is **not confirmed on the Tiggo 4** documented here; it is recorded as a
+variant difference. Without a dealer-issued key file the path is inert, which
+is the point: the gate is the private key, not the menu.
+
 ### Caveats observed on‑car
 
 - The ADB link is **flaky**: it drops within seconds unless the clock rollback is **freshly
