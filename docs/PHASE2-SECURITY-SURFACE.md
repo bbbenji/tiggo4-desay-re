@@ -116,6 +116,17 @@ System-UID lets us setprop into any context whose write ACL includes `system_app
 
 `unit-dump/tars/system_etc.tar :: etc/init/desaysv_adber.rc` runs `/system/bin/desaysv_adber` as `user root group root seclabel u:r:adbd:s0`. Binary is not shipped. `logcat-session.txt` shows it running and repeatedly `avc denied { read } ... ro_desay_cybersecurity` — i.e. it reads `ro.desay.cybersecurity` to branch on cybersecurity state. If its branch drops to a `user root` adb lane when the flag is low, and the flag is itself a property, that's a bypass. Not currently usable from this dump because the binary is missing, but worth submitting as a flag.
 
+**Update — confirmed on a sibling variant (not the Tiggo 4):** On a sibling
+DeSay SV variant (`g7ph_t22_int`-like, `ro.desay.cybersecurity=1`), the
+`desaysv_adber` binary was pulled and disassembled, and the behaviour above
+was confirmed live at a high level: the daemon does act as a root-level
+execution lane tied to a device-specific trigger, rather than merely
+branching on the cybersecurity flag. It has also been used there as the
+channel to enable Wi-Fi (TLS) ADB. Exact trigger details are deliberately
+withheld here. This remains **unverified on the Tiggo 4** — binary or
+behaviour may differ by variant, so treat it as a lead to confirm on-unit,
+not as a known-working path for this car.
+
 ### I. Shell-writable paths
 
 From `vendor_sepolicy.cil`:
