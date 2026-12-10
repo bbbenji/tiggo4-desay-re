@@ -54,6 +54,20 @@ APK; included per the owner's decision (see [00](00-safety-and-legal.md)).
 - Practical on‑device exercise pattern (since `mkfifo`/coproc are SELinux‑blocked/fragile):
   `tail -f <controlfile> | nc` for the control channel + a second `nc` for the PASV data channel.
 
+## Related: a second FTP surface on sibling variants (port 12121)
+
+On a sibling DeSay SV variant (`g7ph_t22_int`-like, `ro.desay.cybersecurity=1`,
+not the Tiggo 4 unit documented above), a **second, separate FTP surface**
+exists in `SVAssistant` (`com.desaysv.assistant`), listening on **port 12121**.
+Its root is `/sdcard/FtpServerShare` — an SD-card share, not `/data/update`
+or `/data/avm`. On that variant the share only held **copies** (logs and copied
+vehicle-data files); writing there did not reach the live vehicle paths, and
+the 2121 server above remained unreachable from the hotspot network.
+
+This is **not confirmed on the Tiggo 4** — treat it as a variant difference to
+check for, and do not confuse the two ports: `2121` = the internal `FtpServer`
+in this document, `12121` = the Assistant share on that sibling variant.
+
 ## Why it matters
 
 Writing a signed `.cbf` into `/data/update` is how a local OTA would stage — this FTP path is a way
