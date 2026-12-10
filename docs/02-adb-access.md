@@ -48,5 +48,6 @@ You **cannot (via standard ADB alone)**:
   [`scripts/doip_root_exploit.py`](../scripts/doip_root_exploit.py) and [FIELD-GUIDE.md](FIELD-GUIDE.md)),
   after which root file manipulation and full UID 0 execution become possible.
 - Directly read `/data/data/*` of other private apps or touch `/vendor/lib64` without escalating to root first.
+- A second, root-level ADB-related lane (`desaysv_adber`) is confirmed on a sibling DeSay SV variant but **not on this Tiggo 4** — see [PHASE2-SECURITY-SURFACE.md](PHASE2-SECURITY-SURFACE.md), section G.
 - Start non‑exported engineering sub‑activities to bypass the password gate — tried, it throws
   `SecurityException: not exported from uid 1000` ([11](11-hidden-functionality.md)).
